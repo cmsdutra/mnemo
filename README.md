@@ -1,42 +1,25 @@
-# Mnemo
+# Template de Repositório com Memória (Mnemo)
 
-Template de memória de projeto **event-sourced** para agentes de código:
+Repositório template de uso geral com sistema de memória **autocontido** em [.mnemo/](.mnemo/README.md).
 
-- **Fonte de verdade (versionada no git):** `.mnemo/events.jsonl` (append-only, texto puro).
-- **Projeção e índices locais (`.gitignore`):** `.mnemo/cache/index.sqlite` (SQLite FTS5 + cache incremental de embeddings por `event_id`), reconstruído automaticamente quando o JSONL muda.
-- **Protocolo operacional:** [AGENTS.md](AGENTS.md).
-- **Especificação do schema:** [docs/schema.md](docs/schema.md).
+## Estrutura
+
+```text
+.
+├── .mnemo/                            # Feature de memória 100% autocontida
+│   ├── events.jsonl                   # Log append-only (versionado no git)
+│   ├── cache/                         # Projeção SQLite FTS5 + embeddings (ignorado)
+│   ├── pyproject.toml                 # Ambiente Python isolado do Mnemo
+│   ├── src/mnemo/                     # Código da CLI/motor de busca
+│   ├── tests/                         # Suíte de testes do Mnemo
+│   └── docs/schema.md                 # Contrato formal do JSONL
+├── .agents/skills/mnemo-memory/       # Skill sob demanda para agentes
+├── AGENTS.md                          # Instruções enxutas do repositório
+└── .gitignore
+```
 
 ## Uso rápido
 
-```bash
-# Ambiente (zero dependências externas obrigatórias; usa stdlib + SQLite FTS5)
-uv sync --extra dev
-
-# Opcional: ativar embeddings neurais locais via ONNX (fastembed, sem PyTorch)
-uv sync --extra dev --extra semantic
-
-# Buscar memórias vigentes
-uv run mnemo search "qual o formato de armazenamento?"
-
-# Criar memória
-uv run mnemo create \
-  --category decision \
-  --content "Manter JSONL como fonte de verdade e SQLite apenas no cache local." \
-  --rationale "Diff limpo no git com busca rápida local." \
-  --area persistencia \
-  --source-kind user_statement \
-  --source-ref "setup-inicial"
-
-# Inspecionar histórico e justificativa
-uv run mnemo inspect <memory_id>
-
-# Diagnóstico de integridade, conflitos e caminhos obsoletos
-uv run mnemo doctor
-```
-
-## Testes
-
-```bash
-uv run pytest -v
-```
+- Documentação completa da memória: [.mnemo/README.md](.mnemo/README.md).
+- Diagnóstico rápido: `uv run --project .mnemo mnemo doctor`.
+- Testes do Mnemo: `uv run --directory .mnemo pytest -v`.

@@ -69,3 +69,20 @@ def test_concurrent_revisions_same_memory_only_one_wins(tmp_path: Path) -> None:
 
     assert outcomes.count("ok") == 1
     assert outcomes.count("conflict") == 5
+
+
+def test_resolve_repo_paths_discovers_root_from_subdirs_and_inside_mnemo(
+    tmp_path: Path, monkeypatch
+) -> None:
+    mnemo_dir = tmp_path / ".mnemo"
+    nested_app = tmp_path / "app" / "services"
+    mnemo_sub = mnemo_dir / "src"
+    mnemo_sub.mkdir(parents=True)
+    nested_app.mkdir(parents=True)
+
+    monkeypatch.chdir(nested_app)
+    assert resolve_repo_paths().root == tmp_path.resolve()
+
+    monkeypatch.chdir(mnemo_sub)
+    assert resolve_repo_paths().root == tmp_path.resolve()
+

@@ -1,0 +1,10 @@
+# Rebuildable local cache & runtime artifacts (NEVER commit)
+cache/
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/

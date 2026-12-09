@@ -34,9 +34,23 @@ class RepoPaths:
     lock_file: Path
 
 
+def _discover_repo_root(start: Path) -> Path:
+    """Walk upwards from start to find the repository root owning a .mnemo directory."""
+    current = start.resolve()
+    # If invoked from inside .mnemo or any of its subdirectories, return its parent
+    for candidate in (current, *current.parents):
+        if candidate.name == ".mnemo":
+            return candidate.parent
+    # Otherwise, find the nearest ancestor containing a .mnemo directory
+    for candidate in (current, *current.parents):
+        if (candidate / ".mnemo").is_dir():
+            return candidate
+    return current
+
+
 def resolve_repo_paths(root: Path | str | None = None) -> RepoPaths:
-    """Resolve .mnemo paths for a repository root."""
-    base = Path(root).resolve() if root is not None else Path.cwd().resolve()
+    """Resolve .mnemo paths for a repository root (auto-discovered if root is None)."""
+    base = Path(root).resolve() if root is not None else _discover_repo_root(Path.cwd())
     mnemo_dir = base / ".mnemo"
     cache_dir = mnemo_dir / "cache"
     return RepoPaths(

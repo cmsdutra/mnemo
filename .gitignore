@@ -1,12 +1,7 @@
-# Mnemo local rebuildable cache (NEVER commit)
+# Mnemo local cache & isolated venv (self-contained feature)
 .mnemo/cache/
+.mnemo/.venv/
 
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
-.pytest_cache/
-.venv/
-dist/
-build/
+# OS / Editor
+.DS_Store
+Thumbs.db
