@@ -1,0 +1,12 @@
+# Mnemo local rebuildable cache (NEVER commit)
+.mnemo/cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+dist/
+build/
